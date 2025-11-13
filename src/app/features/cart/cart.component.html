@@ -1,0 +1,19 @@
+<mat-card>
+    <mat-card-title>Your Cart</mat-card-title>
+
+    <div *ngIf="items.length === 0; else cartList">
+        <p>Your cart is empty.</p>
+    </div>
+
+    <ng-template #cartList>
+        <mat-list>
+            <mat-list-item *ngFor="let item of items">
+                {{ item.name }} - ₹{{ item.price }}
+            </mat-list-item>
+        </mat-list>
+
+        <button mat-raised-button color="warn" (click)="clearCart()">
+            Clear Cart
+        </button>
+    </ng-template>
+</mat-card>

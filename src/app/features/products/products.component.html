@@ -1,0 +1,31 @@
+<div class="products-container">
+    <mat-grid-list cols="3" gutterSize="16" rowHeight="1:1" *ngIf="products.length > 0">
+        <mat-grid-tile *ngFor="let product of products">
+            <mat-card class="product-card">
+                <mat-card-header>
+                    <mat-card-title>{{ product.name }}</mat-card-title>
+                    <mat-card-subtitle>{{ product.category }}</mat-card-subtitle>
+                </mat-card-header>
+
+                <mat-card-content>
+                    <p>{{ product.description }}</p>
+                    <p><strong>₹{{ product.price }}</strong></p>
+                    <p>Stock: {{ product.numberInStock }}</p>
+                </mat-card-content>
+
+                <mat-card-actions>
+                    <button mat-raised-button color="primary" [routerLink]="['/products', product._id]">
+                        View Details
+                    </button>
+                    <button mat-stroked-button color="primary" (click)="addToCart(product)">
+                        Add to Cart
+                    </button>
+                </mat-card-actions>
+            </mat-card>
+        </mat-grid-tile>
+    </mat-grid-list>
+
+    <div *ngIf="products.length === 0" class="empty-message">
+        No products available.
+    </div>
+</div>

@@ -1,0 +1,27 @@
+<mat-sidenav-container class="sidenav-container">
+  <mat-sidenav #drawer class="sidenav" mode="side" opened="false">
+    <mat-nav-list>
+      <a mat-list-item routerLink="/" (click)="drawer.toggle()">Home</a>
+      <a mat-list-item routerLink="/cart" (click)="drawer.toggle()">Cart</a>
+      <a mat-list-item routerLink="/orders" (click)="drawer.toggle()">Orders</a>
+      <a mat-list-item routerLink="/login" (click)="drawer.toggle()">Login</a>
+      <a mat-list-item routerLink="/register" (click)="drawer.toggle()">Register</a>
+    </mat-nav-list>
+  </mat-sidenav>
+
+  <mat-sidenav-content>
+    <mat-toolbar color="primary">
+      <button mat-icon-button (click)="drawer.toggle()">
+        <mat-icon>menu</mat-icon>
+      </button>
+      <span>AmazonApp</span>
+      <span class="spacer"></span>
+      <a mat-button routerLink="/cart">Cart</a>
+      <a mat-button routerLink="/login">Login</a>
+    </mat-toolbar>
+
+    <div class="content">
+      <router-outlet></router-outlet>
+    </div>
+  </mat-sidenav-content>
+</mat-sidenav-container>

@@ -1,0 +1,17 @@
+.products-container {
+    padding: 20px;
+}
+
+.product-card {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.empty-message {
+    text-align: center;
+    font-size: 1.2rem;
+    margin-top: 50px;
+    color: gray;
+}
